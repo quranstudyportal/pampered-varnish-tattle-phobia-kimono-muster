@@ -329,7 +329,7 @@ function updateSummary() {
             totalStudents += p.count || 0;
             newStudents   += p.new   || 0;
         });
-        (lastData.teachers || []).forEach(t => { arrived += t.arrived; teacherTotal += t.total; });
+        (lastData.teachers || []).forEach(t => { arrived += t.arrived; teacherTotal += t.total - (t.burslu || 0); });
     }
     document.getElementById('stat-total').textContent        = totalStudents || '—';
     document.getElementById('stat-new').textContent          = newStudents   || '—';
@@ -396,7 +396,7 @@ function buildSemesterCards() {
         let totalStudents = 0, teacherArrived = 0, teacherTotal = 0;
         if (data) {
             (data.rko || []).forEach(p => totalStudents += (p.count || 0));
-            (data.teachers || []).forEach(t => { teacherArrived += t.arrived; teacherTotal += t.total; });
+            (data.teachers || []).forEach(t => { teacherArrived += t.arrived; teacherTotal += t.total - (t.burslu || 0); });
         }
         const teacherRate = teacherTotal > 0 ? Math.round(teacherArrived / teacherTotal * 100) : 0;
         const isUpcoming  = !s.dataUrl;

@@ -178,6 +178,11 @@
         .bar-ongoing { background-color: var(--c-ongoing); color: var(--c-ongoing-text); }
         .pct-roof { font-size: 0.72rem; font-weight: 700; min-width: 44px; text-align: right; }
         .ongoing-note { font-size: 0.68rem; line-height: 1.2; color: var(--c-ongoing-text); opacity: 0.8; }
+        /* ── BURSLU ──────────────────────────────────────────────────
+           Burslu öğrenci kayıt yenilemez; yüzdenin paydasına girmez, yalnızca
+           ayrı bir notla görünür. Toplam öğrenci burslular dahil yazılır. */
+        .burslu-note { font-size: 0.68rem; line-height: 1.2; color: var(--c-scholar); font-weight: 600; }
+        .total-note  { font-size: 0.68rem; line-height: 1.2; color: var(--c-ink-soft); }
         .teacher-legend { font-size: 0.68rem; opacity: 0.9; }
         .lg-dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin: 0 4px 0 10px; }
         .lg-dot:first-child { margin-left: 0; }
@@ -232,6 +237,7 @@
                     <div class="teacher-legend">
                         <span class="lg-dot lg-arrived"></span>Gelen
                         <span class="lg-dot lg-ongoing"></span>Devam eden ders
+                        <span class="lg-dot" style="background-color: var(--c-scholar);"></span>Burslu (yüzdeye girmez)
                     </div>
                 </div>
                 <div class="card-body p-0">
@@ -334,9 +340,15 @@
         let totalArrived = 0;
         let totalOngoing = 0;
         let totalPossible = 0;
+        let totalBurslu = 0;
+        let totalAll = 0;
         let htmlContent = "";
         teacherData.forEach(teacher => {
-            const total   = teacher.total   || 0;
+            // "total" burslular dahil tüm öğrencidir; yüzdenin paydası bursluları
+            // dışarıda bırakan "base"tir. "burslu" alanı yoksa 0.
+            const all     = teacher.total   || 0;
+            const burslu  = Math.min(teacher.burslu || 0, all);
+            const total   = all - burslu;
             const arrived = teacher.arrived || 0;
             // "ongoing" alanı olmayan dönemlerde 0; gelenle birlikte toplamı
             // asla aşamaz.
@@ -344,12 +356,15 @@
             totalArrived  += arrived;
             totalOngoing  += ongoing;
             totalPossible += total;
+            totalBurslu   += burslu;
+            totalAll      += all;
             htmlContent += `
                 <tr>
                     <td class="text-start ps-4">${teacher.name}</td>
                     <td>
                         <div>${arrived} / ${total}</div>
                         ${ongoing > 0 ? `<div class="ongoing-note">Devam eden ders: ${ongoing}</div>` : ''}
+                        ${burslu > 0 ? `<div class="burslu-note">Burslu: ${burslu}</div><div class="total-note">Toplam öğrenci: ${all}</div>` : ''}
                     </td>
                     <td>${teacherBarCell(arrived, ongoing, total)}</td>
                 </tr>`;
@@ -360,6 +375,7 @@
                 <td>
                     <div><strong>${totalArrived} / ${totalPossible}</strong></div>
                     ${totalOngoing > 0 ? `<div class="ongoing-note">Devam eden ders: ${totalOngoing}</div>` : ''}
+                    ${totalBurslu > 0 ? `<div class="burslu-note">Burslu: ${totalBurslu}</div><div class="total-note">Toplam öğrenci: ${totalAll}</div>` : ''}
                 </td>
                 <td>${teacherBarCell(totalArrived, totalOngoing, totalPossible)}</td>
             </tr>`;
