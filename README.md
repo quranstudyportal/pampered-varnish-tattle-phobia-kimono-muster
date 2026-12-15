@@ -8,6 +8,7 @@ Dönem bazlı kayıt takip dashboard'u.
 - **2026 Bahar:** [https://www.rqsregistry.quranstudyportal.com/2026-bahar/index.html](https://www.rqsregistry.quranstudyportal.com/2026-bahar/index.html)
 - **2026 Yaz:** [https://www.rqsregistry.quranstudyportal.com/2026-yaz/index.html](https://www.rqsregistry.quranstudyportal.com/2026-yaz/index.html)
 - **2026 Güz:** [https://www.rqsregistry.quranstudyportal.com/2026-guz/index.html](https://www.rqsregistry.quranstudyportal.com/2026-guz/index.html)
+- **2027 Bahar:** [https://www.rqsregistry.quranstudyportal.com/2027-bahar/index.html](https://www.rqsregistry.quranstudyportal.com/2027-bahar/index.html)
 
 ## Veri Şeması (`kayit.json`)
 
