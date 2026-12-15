@@ -183,6 +183,14 @@
            ayrı bir notla görünür. Toplam öğrenci burslular dahil yazılır. */
         .burslu-note { font-size: 0.68rem; line-height: 1.2; color: var(--c-scholar); font-weight: 600; }
         .total-note  { font-size: 0.68rem; line-height: 1.2; color: var(--c-ink-soft); }
+        /* Notlar masaüstünde tek satırda yan yana, "·" ile ayrılır; her satır
+           aynı yükseklikte kalsın diye not satırı boşken de yer tutar. */
+        .cell-notes { display: flex; justify-content: center; flex-wrap: nowrap; gap: 0 6px; min-height: 0.85rem; white-space: nowrap; }
+        .cell-notes > div + div::before { content: "·"; margin-right: 6px; color: var(--c-ink-soft); font-weight: 400; }
+        @media (max-width: 575.98px) {
+            .cell-notes { flex-direction: column; white-space: normal; min-height: 0; }
+            .cell-notes > div + div::before { content: none; }
+        }
         .teacher-legend { font-size: 0.68rem; opacity: 0.9; }
         .lg-dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin: 0 4px 0 10px; }
         .lg-dot:first-child { margin-left: 0; }
@@ -363,8 +371,7 @@
                     <td class="text-start ps-4">${teacher.name}</td>
                     <td>
                         <div>${arrived} / ${total}</div>
-                        ${ongoing > 0 ? `<div class="ongoing-note">Devam eden ders: ${ongoing}</div>` : ''}
-                        ${burslu > 0 ? `<div class="burslu-note">Burslu: ${burslu}</div><div class="total-note">Toplam öğrenci: ${all}</div>` : ''}
+                        <div class="cell-notes">${ongoing > 0 ? `<div class="ongoing-note">Devam eden ders: ${ongoing}</div>` : ''}${burslu > 0 ? `<div class="burslu-note">Burslu: ${burslu}</div><div class="total-note">Toplam öğrenci: ${all}</div>` : ''}</div>
                     </td>
                     <td>${teacherBarCell(arrived, ongoing, total)}</td>
                 </tr>`;
@@ -374,8 +381,7 @@
                 <td class="text-start ps-4">GENEL TOPLAM</td>
                 <td>
                     <div><strong>${totalArrived} / ${totalPossible}</strong></div>
-                    ${totalOngoing > 0 ? `<div class="ongoing-note">Devam eden ders: ${totalOngoing}</div>` : ''}
-                    ${totalBurslu > 0 ? `<div class="burslu-note">Burslu: ${totalBurslu}</div><div class="total-note">Toplam öğrenci: ${totalAll}</div>` : ''}
+                    <div class="cell-notes">${totalOngoing > 0 ? `<div class="ongoing-note">Devam eden ders: ${totalOngoing}</div>` : ''}${totalBurslu > 0 ? `<div class="burslu-note">Burslu: ${totalBurslu}</div><div class="total-note">Toplam öğrenci: ${totalAll}</div>` : ''}</div>
                 </td>
                 <td>${teacherBarCell(totalArrived, totalOngoing, totalPossible)}</td>
             </tr>`;
