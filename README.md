@@ -18,10 +18,11 @@ Dönem bazlı kayıt takip dashboard'u.
 | --- | --- |
 | `name` | Öğretmen adı |
 | `arrived` | Kayıt döneminde gelen öğrenci |
-| `total` | Toplam öğrenci (burslular dahil) |
+| `total` | Toplam öğrenci (burslu ve mezunlar dahil) |
 | `burslu` | Burslu öğrenci — yüzdenin paydasına girmez, ayrı notla gösterilir |
+| `mezun` | Mezun öğrenci — burslu gibi paydaya girmez, yalnızca mezunu olan satırda gösterilir |
 | `ongoing` | Dersi hâlâ süren öğrenci — kayıt açamadığı için "gelmedi" sayılmaz |
 
 `ongoing` barda gri dilim olarak gelenin yanına yığılır; sağdaki çatı yüzde
-`(arrived + ongoing) / (total - burslu)` değeridir ve eşik rengi de bu yüzdeden hesaplanır.
+`(arrived + ongoing) / (total - burslu - mezun)` değeridir ve eşik rengi de bu yüzdeden hesaplanır.
 Alan yoksa 0 kabul edilir.

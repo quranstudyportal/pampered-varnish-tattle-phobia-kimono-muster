@@ -182,6 +182,7 @@
            Burslu öğrenci kayıt yenilemez; yüzdenin paydasına girmez, yalnızca
            ayrı bir notla görünür. Toplam öğrenci burslular dahil yazılır. */
         .burslu-note { font-size: 0.68rem; line-height: 1.2; color: var(--c-scholar); font-weight: 600; }
+        .mezun-note  { font-size: 0.68rem; line-height: 1.2; color: var(--c-ok-text); font-weight: 600; }
         .total-note  { font-size: 0.68rem; line-height: 1.2; color: var(--c-ink-soft); }
         /* Notlar masaüstünde tek satırda yan yana, "·" ile ayrılır; her satır
            aynı yükseklikte kalsın diye not satırı boşken de yer tutar. */
@@ -246,6 +247,7 @@
                         <span class="lg-dot lg-arrived"></span>Gelen
                         <span class="lg-dot lg-ongoing"></span>Devam eden ders
                         <span class="lg-dot" style="background-color: var(--c-scholar);"></span>Burslu (yüzdeye girmez)
+                        <span class="lg-dot" style="background-color: var(--c-ok-text);"></span>Mezun (yüzdeye girmez)
                     </div>
                 </div>
                 <div class="card-body p-0">
@@ -349,6 +351,7 @@
         let totalOngoing = 0;
         let totalPossible = 0;
         let totalBurslu = 0;
+        let totalMezun = 0;
         let totalAll = 0;
         let htmlContent = "";
         teacherData.forEach(teacher => {
@@ -356,7 +359,9 @@
             // dışarıda bırakan "base"tir. "burslu" alanı yoksa 0.
             const all     = teacher.total   || 0;
             const burslu  = Math.min(teacher.burslu || 0, all);
-            const total   = all - burslu;
+            // Mezun da burslu gibi paydaya girmez; yalnızca toplamda görünür.
+            const mezun   = Math.min(teacher.mezun || 0, all - burslu);
+            const total   = all - burslu - mezun;
             const arrived = teacher.arrived || 0;
             // "ongoing" alanı olmayan dönemlerde 0; gelenle birlikte toplamı
             // asla aşamaz.
@@ -365,13 +370,14 @@
             totalOngoing  += ongoing;
             totalPossible += total;
             totalBurslu   += burslu;
+            totalMezun    += mezun;
             totalAll      += all;
             htmlContent += `
                 <tr>
                     <td class="text-start ps-4">${teacher.name}</td>
                     <td>
                         <div>${arrived} / ${total}</div>
-                        <div class="cell-notes">${ongoing > 0 ? `<div class="ongoing-note">Devam eden ders: ${ongoing}</div>` : ''}${burslu > 0 ? `<div class="burslu-note">Burslu: ${burslu}</div><div class="total-note">Toplam öğrenci: ${all}</div>` : ''}</div>
+                        <div class="cell-notes">${ongoing > 0 ? `<div class="ongoing-note">Devam eden ders: ${ongoing}</div>` : ''}${burslu > 0 ? `<div class="burslu-note">Burslu: ${burslu}</div>` : ''}${mezun > 0 ? `<div class="mezun-note">Mezun: ${mezun}</div>` : ''}${burslu + mezun > 0 ? `<div class="total-note">Toplam öğrenci: ${all}</div>` : ''}</div>
                     </td>
                     <td>${teacherBarCell(arrived, ongoing, total)}</td>
                 </tr>`;
@@ -381,7 +387,7 @@
                 <td class="text-start ps-4">GENEL TOPLAM</td>
                 <td>
                     <div><strong>${totalArrived} / ${totalPossible}</strong></div>
-                    <div class="cell-notes">${totalOngoing > 0 ? `<div class="ongoing-note">Devam eden ders: ${totalOngoing}</div>` : ''}${totalBurslu > 0 ? `<div class="burslu-note">Burslu: ${totalBurslu}</div><div class="total-note">Toplam öğrenci: ${totalAll}</div>` : ''}</div>
+                    <div class="cell-notes">${totalOngoing > 0 ? `<div class="ongoing-note">Devam eden ders: ${totalOngoing}</div>` : ''}${totalBurslu > 0 ? `<div class="burslu-note">Burslu: ${totalBurslu}</div>` : ''}${totalMezun > 0 ? `<div class="mezun-note">Mezun: ${totalMezun}</div>` : ''}${totalBurslu + totalMezun > 0 ? `<div class="total-note">Toplam öğrenci: ${totalAll}</div>` : ''}</div>
                 </td>
                 <td>${teacherBarCell(totalArrived, totalOngoing, totalPossible)}</td>
             </tr>`;
