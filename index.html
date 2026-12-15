@@ -290,8 +290,7 @@ const SEMESTERS = [
     { id: '2026-bahar', label: '2026 Bahar', season: 'bahar', year: 2026, url: './2026-bahar/index.html', dataUrl: './2026-bahar/kayit.json' },
     { id: '2026-yaz',   label: '2026 Yaz',   season: 'yaz',   year: 2026, url: './2026-yaz/index.html',   dataUrl: './2026-yaz/kayit.json'   },
     { id: '2026-guz',   label: '2026 Güz',   season: 'guz',   year: 2026, url: './2026-guz/index.html',   dataUrl: './2026-guz/kayit.json'   },
-    // JSON doldurulunca dataUrl: './2027-bahar/kayit.json' eklenecek — o zamana kadar "Yakında" kartı.
-    { id: '2027-bahar', label: '2027 Bahar', season: 'bahar', year: 2027, url: './2027-bahar/index.html' }
+    { id: '2027-bahar', label: '2027 Bahar', season: 'bahar', year: 2027, url: './2027-bahar/index.html', dataUrl: './2027-bahar/kayit.json' }
 ];
 
 // ── RENK YARDIMCILARI — tek kaynak: :root token'ları ──────────────
@@ -391,7 +390,8 @@ function buildSemesterCards() {
     const grid = document.getElementById('semester-grid');
     grid.innerHTML = '';
     const seasonNames = { bahar: 'Bahar', yaz: 'Yaz', guz: 'Güz', kis: 'Kış' };
-    SEMESTERS.forEach(s => {
+    // Kartlar en yeni dönem başta olacak şekilde ters sırada; grafik kronolojik kalır.
+    [...SEMESTERS].reverse().forEach(s => {
         const data = allData[s.id];
         let totalStudents = 0, teacherArrived = 0, teacherTotal = 0;
         if (data) {
