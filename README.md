@@ -26,3 +26,6 @@ Dönem bazlı kayıt takip dashboard'u.
 `ongoing` barda gri dilim olarak gelenin yanına yığılır; sağdaki çatı yüzde
 `(arrived + ongoing) / (total - burslu - mezun)` değeridir ve eşik rengi de bu yüzdeden hesaplanır.
 Alan yoksa 0 kabul edilir.
+
+Üst düzey alan `otherArrived` (isteğe bağlı): kaydını yenileyen ama listedeki bir hocaya sayılmayan öğrenci sayısı.
+Hoca tablosunda satırı olmaz; genel toplama ve ana sayfadaki kayıt yineleme oranına (hem gelene hem toplama) eklenir.

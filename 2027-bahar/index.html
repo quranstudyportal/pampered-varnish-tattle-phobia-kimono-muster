@@ -341,7 +341,7 @@
             </div>`;
     }
 
-    function renderTeachersTable(teacherData) {
+    function renderTeachersTable(teacherData, otherArrived = 0) {
         const tableBody = document.getElementById('teachers-list');
         if (!teacherData) {
             tableBody.innerHTML = '<tr><td colspan="3" class="text-danger">Veri bulunamadı</td></tr>';
@@ -382,6 +382,11 @@
                     <td>${teacherBarCell(arrived, ongoing, total)}</td>
                 </tr>`;
         });
+        // Listedeki bir hocaya sayılmayan, kaydını yenileyen öğrenciler
+        // ("otherArrived"): yalnızca genel toplama girer, satırı yoktur.
+        totalArrived  += otherArrived;
+        totalPossible += otherArrived;
+        totalAll      += otherArrived;
         htmlContent += `
             <tr class="total-row">
                 <td class="text-start ps-4">GENEL TOPLAM</td>
@@ -399,7 +404,7 @@
             .then(r => { if (!r.ok) throw new Error(`HTTP hata: ${r.status}`); return r.json(); })
             .then(data => {
                 renderSchoolList(data.rko, 'rko-list');
-                renderTeachersTable(data.teachers);
+                renderTeachersTable(data.teachers, data.otherArrived || 0);
             })
             .catch(error => {
                 document.getElementById('rko-list').innerHTML = `<li class="list-group-item text-danger">Veri yüklenemedi: ${error.message}</li>`;

@@ -26,5 +26,6 @@
       { "name": "Seminur Okan", "arrived": 5, "total": 8, "burslu": 0, "mezun": 0, "ongoing": 0 },
       { "name": "Ufuk Küçük", "arrived": 0, "total": 13, "burslu": 6, "mezun": 0, "ongoing": 0 },
       { "name": "Vehbi Canarslan", "arrived": 5, "total": 16, "burslu": 0, "mezun": 0, "ongoing": 0 }
-    ]
+    ],
+    "otherArrived": 1
 }
