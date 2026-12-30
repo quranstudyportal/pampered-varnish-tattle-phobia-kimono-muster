@@ -288,6 +288,9 @@
             let newPercent = totalCount > 0 ? Math.round((newCount / totalCount) * 100) : 0;
             let oldPercent = totalCount > 0 ? Math.round((oldCount / totalCount) * 100) : 0;
 
+            // Yeni/eski ayrımı — yalnızca JSON'da "new" alanı tanımlı programlarda gösterilir.
+            const hasNew = program.new !== undefined;
+
             // Burslu sayısı — yalnızca JSON'da "burslu" alanı tanımlı programlarda gösterilir.
             const hasBurslu = program.burslu !== undefined;
             const bursluCount = program.burslu || 0;
@@ -300,7 +303,7 @@
                 <li class="list-group-item d-flex justify-content-between align-items-center">
                     <span class="fw-medium">${program.name}</span>
                     <div class="d-flex align-items-center">
-                        ${totalCount > 0 ? `
+                        ${totalCount > 0 && hasNew ? `
                         <div class="me-3 text-end" style="font-size: 0.7rem; line-height: 1.25;">
                             <div style="color: var(--c-ok-text);">Yeni: <strong>${newCount}</strong> <span class="text-muted">(%${newPercent})</span></div>
                             <div style="color: var(--c-ink-soft);">Eski: <strong>${oldCount}</strong> <span class="text-muted">(%${oldPercent})</span></div>${bursluBlock}
